@@ -1,0 +1,54 @@
+name: Check access (safe, no changes)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard – target path must be the conference site
+        env:
+          P: ${{ secrets.REMOTE_PATH }}
+        run: |
+          P="${P%/}"
+          case "$P" in
+            */ipaesc.org/www) echo "OK: REMOTE_PATH ends with /ipaesc.org/www" ;;
+            *) echo "STOP: REMOTE_PATH does not end with /ipaesc.org/www"; exit 1 ;;
+          esac
+          case "$P" in *" "*) echo "STOP: REMOTE_PATH contains a space"; exit 1 ;; esac
+          [ -n "${{ secrets.REMOTE_HOST }}" ] && echo "OK: REMOTE_HOST set" || { echo "STOP: REMOTE_HOST empty"; exit 1; }
+          [ -n "${{ secrets.REMOTE_USER }}" ] && echo "OK: REMOTE_USER set" || { echo "STOP: REMOTE_USER empty"; exit 1; }
+
+      - name: Prepare SSH key
+        env:
+          KEY: ${{ secrets.REMOTE_KEY }}
+          HOST: ${{ secrets.REMOTE_HOST }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          head -1 ~/.ssh/deploy | grep -q 'BEGIN' && echo "OK: key looks like a private key" || { echo "STOP: REMOTE_KEY is not a private key"; exit 1; }
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Read-only look at the server
+        env:
+          HOST: ${{ secrets.REMOTE_HOST }}
+          USER_: ${{ secrets.REMOTE_USER }}
+          P: ${{ secrets.REMOTE_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy -o BatchMode=yes "$USER_@$HOST" "
+            echo '== login works'; 
+            echo '== home folder contains:'; ls -1 ~;
+            echo '== target folder exists?'; test -d '$P' && echo YES || echo NO;
+            echo '== target folder contents:'; ls -la '$P' 2>&1
+          "
+
+      - name: Dry run of rsync (nothing is changed)
+        env:
+          HOST: ${{ secrets.REMOTE_HOST }}
+          USER_: ${{ secrets.REMOTE_USER }}
+          P: ${{ secrets.REMOTE_PATH }}
+        run: |
+          mkdir -p /tmp/probe && echo "probe" > /tmp/probe/index.html
+          rsync -avz --delete --dry-run -e "ssh -i ~/.ssh/deploy -o BatchMode=yes" /tmp/probe/ "$USER_@$HOST:${P%/}/"
+          echo "== Above: what WOULD happen. Nothing was changed."

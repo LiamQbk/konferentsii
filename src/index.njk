@@ -1,0 +1,18 @@
+---
+permalink: /index.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>{{ site.org.uk }}</title>
+<meta http-equiv="refresh" content="0; url=/uk/">
+<link rel="canonical" href="{{ site.url }}/uk/">
+<script>
+  var l = (navigator.language || "").toLowerCase();
+  location.replace(l.indexOf("uk") === 0 || l.indexOf("ru") === 0 ? "/uk/" : (l ? "/en/" : "/uk/"));
+</script>
+</head>
+<body><a href="/uk/">Українською</a> · <a href="/en/">English</a></body>
+</html>

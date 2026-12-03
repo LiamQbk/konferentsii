@@ -1,0 +1,22 @@
+---
+pagination:
+  data: site.langs
+  size: 1
+  alias: lang
+permalink: "/{{ lang }}/archive/"
+layout: base.njk
+navKey: archive
+eleventyComputed:
+  pageTitle: "{{ 'archive_title' | t(lang, i18n) }}"
+---
+<h1 class="page-title">{{ "archive_title" | t(lang, i18n) }}</h1>
+{% set arch = confs | archived %}
+<ol class="archive-list">
+{% for c in arch %}
+  <li>
+    <span class="archive-date">{{ c | dateRange(lang) }}</span>
+    <a class="archive-name" href="/{{ lang }}/konf/{{ c.id }}/">{{ c.title | pick(lang) }}</a>
+    <span class="archive-meta">{{ c.type | pick(lang) }}{% if c.thesisCount %} · {{ c.thesisCount }} {{ "theses_count" | t(lang, i18n) }}{% endif %}</span>
+  </li>
+{% endfor %}
+</ol>

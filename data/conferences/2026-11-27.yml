@@ -1,0 +1,30 @@
+id: "2026-11-27"
+status: archive
+title:
+  uk: "Наука, освіта і суспільство: міждисциплінарні виміри розвитку"
+  en: "Science, Education and Society: Interdisciplinary Dimensions of Development"
+type:
+  uk: "Міжнародна науково-практична конференція"
+  en: "International Scientific and Practical Conference"
+proceedings:
+  uk: "матеріали Міжнар. наук.-практ. конф."
+  en: "Proceedings of the International Scientific and Practical Conference"
+date_start: "2026-11-27"
+date_end: "2026-11-27"
+sections:
+  - id: econ
+    title: { uk: "Економіка та управління", en: "Economics and Management" }
+    theses: []
+  - id: law
+    title: { uk: "Право та державне управління", en: "Law and Public Administration" }
+    theses: []
+  - id: tech
+    title: { uk: "Інформаційні технології та штучний інтелект", en: "Information Technology and Artificial Intelligence" }
+    theses: []
+  - id: edu
+    title: { uk: "Педагогіка та освіта", en: "Pedagogy and Education" }
+    theses: []
+  - id: psy
+    title: { uk: "Психологія", en: "Psychology" }
+    theses: []
+materials: []

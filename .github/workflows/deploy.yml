@@ -1,0 +1,55 @@
+name: Build and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard – deploy only into the conference site folder
+        env:
+          P: ${{ secrets.REMOTE_PATH }}
+        run: |
+          P="${P%/}"
+          case "$P" in
+            /home/*/ipaesc.org/www) echo "OK: target is the conference site" ;;
+            *) echo "STOP: REMOTE_PATH is not /home/<user>/ipaesc.org/www – nothing deployed"; exit 1 ;;
+          esac
+          case "$P" in *" "*|*".."*) echo "STOP: suspicious REMOTE_PATH"; exit 1 ;; esac
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci --no-audit --no-fund
+          npx @11ty/eleventy
+          test -f _site/index.html && test -f _site/uk/index.html || { echo "STOP: build incomplete"; exit 1; }
+          find _site -name .gitkeep -delete
+
+      - name: Prepare SSH
+        env:
+          KEY: ${{ secrets.REMOTE_KEY }}
+          HOST: ${{ secrets.REMOTE_HOST }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload with rsync
+        env:
+          HOST: ${{ secrets.REMOTE_HOST }}
+          USER_: ${{ secrets.REMOTE_USER }}
+          P: ${{ secrets.REMOTE_PATH }}
+        run: |
+          rsync -rlvz --checksum --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy -o BatchMode=yes" \
+            _site/ "$USER_@$HOST:${P%/}/"

@@ -1,0 +1,10 @@
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+AddType application/pdf .pdf
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

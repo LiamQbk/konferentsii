@@ -1,0 +1,11 @@
+<article class="conf-card">
+  <p class="conf-date">{{ c | dateRange(lang) }}</p>
+  <h3 class="conf-title"><a href="/{{ lang }}/konf/{{ c.id }}/">{{ c.title | pick(lang) }}</a></h3>
+  <p class="conf-type">{{ c.type | pick(lang) }}</p>
+  {% if c.status == 'announce' and c.announce %}
+    {% if c.announce.deadline %}<p class="conf-deadline">{{ "deadline" | t(lang, i18n) }}: {{ c.announce.deadline }}</p>{% endif %}
+    {% if c.announce.text %}<p class="conf-text">{{ c.announce.text | pick(lang) }}</p>{% endif %}
+  {% elif c.thesisCount > 0 %}
+    <p class="conf-count">{{ c.thesisCount }} {{ "theses_count" | t(lang, i18n) }}</p>
+  {% endif %}
+</article>

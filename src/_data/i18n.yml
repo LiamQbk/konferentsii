@@ -1,0 +1,81 @@
+site_title:
+  uk: "Конференції"
+  en: "Conferences"
+site_tagline:
+  uk: "Матеріали наукових конференцій"
+  en: "Proceedings of scientific conferences"
+nav_home:
+  uk: "Головна"
+  en: "Home"
+nav_archive:
+  uk: "Архів"
+  en: "Archive"
+switch_to:
+  uk: "EN"
+  en: "UA"
+upcoming:
+  uk: "Анонси конференцій"
+  en: "Upcoming conferences"
+no_upcoming:
+  uk: "Анонси наступних конференцій з'являться найближчим часом."
+  en: "Announcements of upcoming conferences will appear soon."
+recent:
+  uk: "Нещодавні конференції"
+  en: "Recent conferences"
+all_archive:
+  uk: "Увесь архів"
+  en: "Full archive"
+archive_title:
+  uk: "Архів конференцій"
+  en: "Conference archive"
+deadline:
+  uk: "Подання тез до"
+  en: "Abstracts due"
+theses_count:
+  uk: "тез"
+  en: "abstracts"
+sections:
+  uk: "Секції"
+  en: "Sections"
+section_pending:
+  uk: "Матеріали секції готуються до публікації."
+  en: "Materials of this section are being prepared for publication."
+materials:
+  uk: "Матеріали конференції"
+  en: "Conference materials"
+bib:
+  uk: "Бібліографічний опис"
+  en: "Reference"
+bib_note:
+  uk: "Опис за ДСТУ 8302:2015"
+  en: "Formatted per DSTU 8302:2015"
+copy:
+  uk: "Копіювати опис"
+  en: "Copy reference"
+copied:
+  uk: "Скопійовано"
+  en: "Copied"
+open_pdf:
+  uk: "Відкрити PDF"
+  en: "Open PDF"
+close:
+  uk: "Закрити"
+  en: "Close"
+original_title:
+  uk: "Назва мовою оригіналу"
+  en: "Original title"
+pdf_lang:
+  uk: "Мова тексту"
+  en: "Language of the text"
+lang_name_uk:
+  uk: "українська"
+  en: "Ukrainian"
+lang_name_en:
+  uk: "англійська"
+  en: "English"
+organizer:
+  uk: "Організатор"
+  en: "Organizer"
+code_label:
+  uk: "Код ЄДРПОУ"
+  en: "EDRPOU code"

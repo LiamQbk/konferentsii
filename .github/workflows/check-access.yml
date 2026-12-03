@@ -26,7 +26,7 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           head -1 ~/.ssh/deploy | grep -q 'BEGIN' && echo "OK: key looks like a private key" || { echo "STOP: REMOTE_KEY is not a private key"; exit 1; }
-          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -4 -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Read-only look at the server
         env:
@@ -34,7 +34,7 @@ jobs:
           USER_: ${{ secrets.REMOTE_USER }}
           P: ${{ secrets.REMOTE_PATH }}
         run: |
-          ssh -i ~/.ssh/deploy -o BatchMode=yes "$USER_@$HOST" "
+          ssh -4 -i ~/.ssh/deploy -o BatchMode=yes "$USER_@$HOST" "
             echo '== login works'; 
             echo '== home folder contains:'; ls -1 ~;
             echo '== target folder exists?'; test -d '$P' && echo YES || echo NO;
@@ -48,5 +48,5 @@ jobs:
           P: ${{ secrets.REMOTE_PATH }}
         run: |
           mkdir -p /tmp/probe && echo "probe" > /tmp/probe/index.html
-          rsync -avz --delete --dry-run -e "ssh -i ~/.ssh/deploy -o BatchMode=yes" /tmp/probe/ "$USER_@$HOST:${P%/}/"
+          rsync -avz --delete --dry-run -e "ssh -4 -i ~/.ssh/deploy -o BatchMode=yes" /tmp/probe/ "$USER_@$HOST:${P%/}/"
           echo "== Above: what WOULD happen. Nothing was changed."

@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -4 -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Upload with rsync
         env:
@@ -51,5 +51,5 @@ jobs:
           P: ${{ secrets.REMOTE_PATH }}
         run: |
           rsync -rlvz --checksum --delete --chmod=D755,F644 \
-            -e "ssh -i ~/.ssh/deploy -o BatchMode=yes" \
+            -e "ssh -4 -i ~/.ssh/deploy -o BatchMode=yes" \
             _site/ "$USER_@$HOST:${P%/}/"

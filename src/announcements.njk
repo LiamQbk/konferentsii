@@ -1,0 +1,28 @@
+---
+pagination:
+  data: site.langs
+  size: 1
+  alias: lang
+permalink: "/{{ lang }}/announcements/"
+layout: base.njk
+navKey: announce
+eleventyComputed:
+  pageTitle: "{{ 'nav_announce' | t(lang, i18n) }}"
+---
+<h1 class="page-title">{{ "announce_title" | t(lang, i18n) }}</h1>
+{% set ups = confs | upcoming %}
+{% if ups.length %}
+<div class="announce-list">
+  {% for c in ups %}
+  <article class="announce">
+    <p class="conf-date">{{ c | dateRange(lang) }} · {{ site.city | pick(lang) }}</p>
+    <h2 class="announce-title"><a href="/{{ lang }}/konf/{{ c.id }}/">{{ c.title | pick(lang) }}</a></h2>
+    <p class="conf-type">{{ c.type | pick(lang) }}</p>
+    {% if c.announce and c.announce.deadline %}<p class="conf-deadline">{{ "deadline" | t(lang, i18n) }}: {{ c.announce.deadline }}</p>{% endif %}
+    {% if c.announce and c.announce.text %}<p class="announce-text">{{ c.announce.text | pick(lang) }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="lead muted">{{ "no_upcoming" | t(lang, i18n) }}</p>
+{% endif %}

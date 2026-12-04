@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if pageTitle %}{{ pageTitle }} – {% endif %}{{ "site_title" | t(lang, i18n) }} | {{ site.org | pick(lang) }}</title>
+<title>{% if pageTitle %}{{ pageTitle }} – {% endif %}{{ site.org | pick(lang) }}</title>
 <meta name="description" content="{{ "site_tagline" | t(lang, i18n) }}">
 <link rel="alternate" hreflang="{{ 'en' if lang == 'uk' else 'uk' }}" href="{{ site.url }}{{ page.url | altLangUrl(lang) }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/eb-garamond-{{ 'latin' if lang == 'en' else 'cyrillic' }}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -19,8 +18,10 @@
       <span class="brand-name">{{ site.org | pick(lang) }}</span>
     </a>
     <nav class="nav" aria-label="main">
-      <a href="/{{ lang }}/"{% if navKey == 'home' %} aria-current="page"{% endif %}>{{ "nav_home" | t(lang, i18n) }}</a>
-      <a href="/{{ lang }}/archive/"{% if navKey == 'archive' %} aria-current="page"{% endif %}>{{ "nav_archive" | t(lang, i18n) }}</a>
+      {% set items = [["home", "/" + lang + "/", "nav_home"], ["announce", "/" + lang + "/announcements/", "nav_announce"], ["conferences", "/" + lang + "/conferences/", "nav_conferences"], ["about", "/" + lang + "/about/", "nav_about"], ["leadership", "/" + lang + "/leadership/", "nav_leadership"]] %}
+      {% for it in items %}
+      <a href="{{ it[1] }}"{% if navKey == it[0] %} aria-current="page"{% endif %}>{{ it[2] | t(lang, i18n) }}</a>
+      {% endfor %}
       <a class="lang-switch" href="{{ page.url | altLangUrl(lang) }}" hreflang="{{ 'en' if lang == 'uk' else 'uk' }}">{{ "switch_to" | t(lang, i18n) }}</a>
     </nav>
   </div>

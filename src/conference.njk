@@ -5,12 +5,13 @@ pagination:
   alias: p
 permalink: "/{{ p.lang }}/konf/{{ p.conf.id }}/"
 layout: base.njk
+navKey: conferences
 eleventyComputed:
   lang: "{{ p.lang }}"
   pageTitle: "{{ p.conf.title | pick(p.lang) }}"
 ---
 {% set c = p.conf %}
-<nav class="crumbs"><a href="/{{ lang }}/archive/">{{ "nav_archive" | t(lang, i18n) }}</a></nav>
+<nav class="crumbs"><a href="/{{ lang }}/conferences/">{{ "nav_conferences" | t(lang, i18n) }}</a></nav>
 
 <header class="conf-head">
   <p class="conf-date">{{ c | dateRange(lang) }} · {{ site.city | pick(lang) }}</p>

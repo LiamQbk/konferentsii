@@ -1,0 +1,33 @@
+---
+pagination:
+  data: site.langs
+  size: 1
+  alias: lang
+permalink: "/{{ lang }}/about/"
+layout: base.njk
+navKey: about
+eleventyComputed:
+  pageTitle: "{{ 'nav_about' | t(lang, i18n) }}"
+---
+<h1 class="page-title">{{ "about_title" | t(lang, i18n) }}</h1>
+
+<dl class="facts">
+  <dt>{{ "full_name" | t(lang, i18n) }}</dt>
+  <dd>{{ site.org | pick(lang) }}</dd>
+  <dt>{{ "name_en" | t(lang, i18n) }}</dt>
+  <dd>{{ site.org.en if lang == 'uk' else site.org.uk }}</dd>
+  <dt>{{ "code_label" | t(lang, i18n) }}</dt>
+  <dd>{{ site.org_code }}</dd>
+  <dt>{{ "location" | t(lang, i18n) }}</dt>
+  <dd>{{ site.city | pick(lang) }}, {{ "Україна" if lang == 'uk' else "Ukraine" }}</dd>
+</dl>
+
+<section class="block prose">
+  <h2 class="block-title">{{ "activity" | t(lang, i18n) }}</h2>
+  {% if lang == 'uk' %}
+  <p>Організація проводить міжнародні науково-практичні конференції та публікує їхні матеріали на цьому сайті. Матеріали кожної конференції подаються за секціями з бібліографічним описом за ДСТУ 8302:2015 і доступні у відкритому доступі у форматі PDF.</p>
+  {% else %}
+  <p>The Association holds international scientific and practical conferences and publishes their proceedings on this website. The materials of each conference are arranged by section, provided with a reference formatted per DSTU 8302:2015, and are available in open access as PDF.</p>
+  {% endif %}
+  <p class="muted">{{ "details_soon" | t(lang, i18n) }}</p>
+</section>

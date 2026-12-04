@@ -3,13 +3,13 @@ pagination:
   data: site.langs
   size: 1
   alias: lang
-permalink: "/{{ lang }}/archive/"
+permalink: "/{{ lang }}/conferences/"
 layout: base.njk
-navKey: archive
+navKey: conferences
 eleventyComputed:
-  pageTitle: "{{ 'archive_title' | t(lang, i18n) }}"
+  pageTitle: "{{ 'nav_conferences' | t(lang, i18n) }}"
 ---
-<h1 class="page-title">{{ "archive_title" | t(lang, i18n) }}</h1>
+<h1 class="page-title">{{ "conferences_title" | t(lang, i18n) }}</h1>
 {% set arch = confs | archived %}
 <ol class="archive-list">
 {% for c in arch %}

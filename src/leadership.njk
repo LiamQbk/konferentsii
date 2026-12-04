@@ -1,0 +1,28 @@
+---
+pagination:
+  data: site.langs
+  size: 1
+  alias: lang
+permalink: "/{{ lang }}/leadership/"
+layout: base.njk
+navKey: leadership
+eleventyComputed:
+  pageTitle: "{{ 'nav_leadership' | t(lang, i18n) }}"
+---
+<h1 class="page-title">{{ "leadership_title" | t(lang, i18n) }}</h1>
+
+<div class="people">
+{% for p in people %}
+  <article class="person" id="{{ p.id }}">
+    {% if p.photo %}<img class="person-photo" src="{{ p.photo }}" alt="{{ p.name | pick(lang) }}">{% endif %}
+    <div>
+      <p class="person-role">{{ p.position | pick(lang) }}</p>
+      <h2 class="person-name">{{ p.name | pick(lang) }}</h2>
+      <p class="person-degree">{{ p.degree | pick(lang) }}</p>
+      {% set bio = p.bio | pick(lang) %}
+      {% if bio %}<p class="person-bio">{{ bio }}</p>{% endif %}
+    </div>
+  </article>
+{% endfor %}
+</div>
+<p class="muted">{{ "details_soon" | t(lang, i18n) }}</p>

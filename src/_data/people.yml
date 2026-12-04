@@ -1,0 +1,7 @@
+# Керівництво ГО. Порядок у списку = порядок на сторінці.
+- id: koshovyi
+  name: { uk: "Богдан Кошовий", en: "Bohdan Koshovyi" }
+  position: { uk: "Голова ГО", en: "Head of the Association" }
+  degree: { uk: "доктор економічних наук, доцент", en: "Doctor of Economic Sciences, Associate Professor" }
+  bio: { uk: "", en: "" }
+  photo: ""

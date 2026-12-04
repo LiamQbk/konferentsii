@@ -11,14 +11,15 @@ navKey: home
 {% set arch = confs | archived %}
 
 <section class="hero">
-  <h1>{{ "site_title" | t(lang, i18n) }}</h1>
-  <p class="hero-lead">{{ "site_tagline" | t(lang, i18n) }}</p>
+  <p class="hero-kicker">{{ "site_tagline" | t(lang, i18n) }}</p>
+  <h1>{{ site.org | pick(lang) }}</h1>
 </section>
 
 <section class="block">
   <h2 class="block-title">{{ "upcoming" | t(lang, i18n) }}</h2>
   {% if ups.length %}
     <div class="cards">{% for c in ups %}{% include "conf-card.njk" %}{% endfor %}</div>
+    <p class="more"><a href="/{{ lang }}/announcements/">{{ "all_announce" | t(lang, i18n) }} →</a></p>
   {% else %}
     <p class="muted">{{ "no_upcoming" | t(lang, i18n) }}</p>
   {% endif %}
@@ -27,5 +28,5 @@ navKey: home
 <section class="block">
   <h2 class="block-title">{{ "recent" | t(lang, i18n) }}</h2>
   <div class="cards">{% for c in arch | batch(3) | first %}{% include "conf-card.njk" %}{% endfor %}</div>
-  <p class="more"><a href="/{{ lang }}/archive/">{{ "all_archive" | t(lang, i18n) }} →</a></p>
+  <p class="more"><a href="/{{ lang }}/conferences/">{{ "all_conferences" | t(lang, i18n) }} →</a></p>
 </section>

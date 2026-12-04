@@ -7,9 +7,18 @@ site_tagline:
 nav_home:
   uk: "Головна"
   en: "Home"
-nav_archive:
-  uk: "Архів"
-  en: "Archive"
+nav_announce:
+  uk: "Анонси"
+  en: "Announcements"
+nav_conferences:
+  uk: "Конференції"
+  en: "Conferences"
+nav_about:
+  uk: "Про ГО"
+  en: "About"
+nav_leadership:
+  uk: "Керівництво"
+  en: "Leadership"
 switch_to:
   uk: "EN"
   en: "UA"
@@ -22,12 +31,27 @@ no_upcoming:
 recent:
   uk: "Нещодавні конференції"
   en: "Recent conferences"
-all_archive:
-  uk: "Увесь архів"
-  en: "Full archive"
-archive_title:
-  uk: "Архів конференцій"
-  en: "Conference archive"
+all_conferences:
+  uk: "Усі конференції"
+  en: "All conferences"
+all_announce:
+  uk: "Усі анонси"
+  en: "All announcements"
+conferences_title:
+  uk: "Проведені конференції"
+  en: "Past conferences"
+announce_title:
+  uk: "Анонси конференцій"
+  en: "Upcoming conferences"
+about_title:
+  uk: "Про громадську організацію"
+  en: "About the Association"
+leadership_title:
+  uk: "Керівництво"
+  en: "Leadership"
+details_soon:
+  uk: "Детальна інформація буде додана найближчим часом."
+  en: "More details will be added soon."
 deadline:
   uk: "Подання тез до"
   en: "Abstracts due"
@@ -79,3 +103,15 @@ organizer:
 code_label:
   uk: "Код ЄДРПОУ"
   en: "EDRPOU code"
+full_name:
+  uk: "Повна назва"
+  en: "Full name"
+name_en:
+  uk: "Назва англійською"
+  en: "Name in Ukrainian"
+location:
+  uk: "Місцезнаходження"
+  en: "Location"
+activity:
+  uk: "Діяльність"
+  en: "Activities"

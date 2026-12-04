@@ -37,9 +37,6 @@ function confMissing(c) {
   if (!k.hours) m.push("certificate.hours (обсяг, год)");
   if (!k.hours_words) m.push("certificate.hours_words (обсяг словами)");
   if (!k.type_loc) m.push("certificate.type_loc (тип конференції в місцевому відмінку)");
-  if (!p.modules || !p.modules.length) m.push("certificate.program.modules (зміст програми)");
-  if (!k.outcomes || !k.outcomes.length) m.push("certificate.outcomes (результати навчання)");
-  if (!p.approved) m.push("certificate.program.approved (ким і коли затверджено програму)");
   const sg = (site.certificates || {}).signatory || {};
   if (!sg.full_name) m.push("site.certificates.signatory.full_name (ПІБ голови повністю)");
   return m;
@@ -59,7 +56,8 @@ async function buildCert(c, t, a, i, preview) {
   const k = c.certificate || {}, p = k.program || {}, sc = site.certificates || {};
   const slug = slugOf(c, t, i);
   const verify = `${site.url}/uk/cert/${slug}/`;
-  const programUrl = `${site.url}/uk/pk/${c.id}/`;
+  // Participation in a conference without a separate programme: no programme line, no annex.
+  const programUrl = p.modules && p.modules.length ? `${site.url}/uk/pk/${c.id}/` : "";
   const val = (v, name) => v || (preview ? PH(name) : v);
   const cert = {
     number: numberOf(c, t, i),
@@ -75,7 +73,7 @@ async function buildCert(c, t, a, i, preview) {
       report: t.title.uk,
     },
     event: { type_loc: val(k.type_loc, "тип конференції"), title: c.title.uk, dates: ukDates(c), city: `м. ${site.city.uk}`, format: k.format || "" },
-    program: { title: p.title || c.title.uk, approved: val(p.approved, "затверджено"), url: programUrl, form: p.form || "", modules: p.modules || [] },
+    program: { title: p.title || c.title.uk, approved: p.approved || "", url: programUrl, form: p.form || "", modules: p.modules || [] },
     outcomes: k.outcomes || [],
     qualifications: k.qualifications || "",
     signatory: { position: (sc.signatory || {}).position || "Голова Громадської організації", full_name: val((sc.signatory || {}).full_name, "ПІБ голови") },

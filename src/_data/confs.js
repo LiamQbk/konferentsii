@@ -24,7 +24,6 @@ export default function () {
       c.materials = c.materials || [];
       c.thesisCount = c.sections.reduce((n, s) => n + (s.theses || []).length, 0);
       c.certs = certs.filter((x) => x.conf === c.id);
-      c.hasProgram = !!(c.certificate && c.certificate.enabled && c.certs.length);
       for (const s of c.sections) for (const t of s.theses || []) {
         (t.authors || []).forEach((a, i) => {
           a.cert = c.certs.find((x) => x.thesis === t.id && x.author === i) || null;

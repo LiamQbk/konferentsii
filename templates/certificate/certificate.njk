@@ -178,7 +178,7 @@
       {% if cert.participant.report %}
       <div class="p" style="margin-top:2mm">з доповіддю «{{ cert.participant.report }}»</div>
       {% endif %}
-      <div class="p" style="margin-top:2.5mm">за програмою підвищення кваліфікації{% if cert.program.title and cert.program.title != cert.event.title %} «{{ cert.program.title }}»{% endif %}</div>
+      {% if cert.program.url %}<div class="p" style="margin-top:2.5mm">за програмою підвищення кваліфікації{% if cert.program.title and cert.program.title != cert.event.title %} «{{ cert.program.title }}»{% endif %}</div>{% endif %}
 
       <div class="volume">
         Обсяг: {{ cert.hours }}{% if cert.hours_words %} ({{ cert.hours_words }}){% endif %} {{ hoursWord(cert.hours) }} / {{ credits(cert.hours) }} ЄКТС

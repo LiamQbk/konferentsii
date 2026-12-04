@@ -1,30 +1,139 @@
-id: "2026-12-02"
+id: '2026-12-02'
 status: archive
 title:
-  uk: "Сучасні виклики та інноваційні рішення в науці й практиці"
-  en: "Contemporary Challenges and Innovative Solutions in Science and Practice"
+  uk: Сучасні виклики та інноваційні рішення в науці й практиці
+  en: Contemporary Challenges and Innovative Solutions in Science and Practice
 type:
-  uk: "Міжнародна науково-практична конференція"
-  en: "International Scientific and Practical Conference"
+  uk: Міжнародна науково-практична конференція
+  en: International Scientific and Practical Conference
 proceedings:
-  uk: "матеріали Міжнар. наук.-практ. конф."
-  en: "Proceedings of the International Scientific and Practical Conference"
-date_start: "2026-12-02"
-date_end: "2026-12-02"
+  uk: матеріали Міжнар. наук.-практ. конф.
+  en: Proceedings of the International Scientific and Practical Conference
+date_start: '2026-12-02'
+date_end: '2026-12-02'
 sections:
-  - id: econ
-    title: { uk: "Економіка та управління", en: "Economics and Management" }
-    theses: []
-  - id: law
-    title: { uk: "Право та державне управління", en: "Law and Public Administration" }
-    theses: []
-  - id: tech
-    title: { uk: "Інформаційні технології та штучний інтелект", en: "Information Technology and Artificial Intelligence" }
-    theses: []
-  - id: edu
-    title: { uk: "Педагогіка та освіта", en: "Pedagogy and Education" }
-    theses: []
-  - id: psy
-    title: { uk: "Психологія", en: "Psychology" }
-    theses: []
+- id: econ
+  title:
+    uk: Економіка та менеджмент
+    en: Economics and Management
+  theses:
+  - id: '01'
+    lang: uk
+    udc: 640.4:658.562
+    authors:
+    - uk: Графська О. І.
+      en: Hrafska O. I.
+    affiliation:
+      uk: Львівський державний університет фізичної культури імені Івана Боберського, Львів, Україна
+      en: Ivan Boberskyi Lviv State University of Physical Culture, Lviv, Ukraine
+    title:
+      uk: 'Автентичність як перевірюваний параметр якості: інформаційне забезпечення контролю якості в закладах бойківської кухні'
+      en: 'Authenticity as a Verifiable Quality Parameter: Information Support for Quality Control in Boyko Cuisine Establishments'
+    pdf: theses/01.pdf
+  - id: '02'
+    lang: uk
+    udc: 339.138:658.8
+    authors:
+    - uk: Старецький А. О.
+      en: Staretskyi A. O.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: Модель розшарування і реконфігурації маркетингового інструментарію бізнес-структур у повоєнний період
+      en: A Model of Stratification and Reconfiguration of the Marketing Toolkit of Business Structures in the Post-War Period
+    pdf: theses/02.pdf
+  - id: '03'
+    lang: uk
+    udc: 005.95:640.4
+    authors:
+    - uk: Стецьків А. Р.
+      en: Stetskiv A. R.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: 'Система винагороди як слабка ланка механізму управління персоналом закладів гостинності: результати опитування працівників'
+      en: 'The Reward System as the Weak Link in the Personnel Management Mechanism of Hospitality Establishments: Results of an Employee Survey'
+    pdf: theses/03.pdf
+  - id: '04'
+    lang: uk
+    udc: 005.95:338.46
+    authors:
+    - uk: Ярмус Т. Б.
+      en: Yarmus T. B.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: Чинники впливу на розвиток системи управління персоналом сфери послуг
+      en: Factors Influencing the Development of the Personnel Management System in the Service Sector
+    pdf: theses/04.pdf
+- id: law
+  title:
+    uk: Право
+    en: Law
+  theses:
+  - id: '05'
+    lang: uk
+    udc: 340.12:004.8
+    authors:
+    - uk: Мельничук Н. Ю.
+      en: Melnychuk N. Yu.
+    affiliation:
+      uk: ЗВО «Львівський університет бізнесу та права», Львів, Україна
+      en: Lviv University of Business and Law, Lviv, Ukraine
+    title:
+      uk: Філософсько-правові засади регулювання штучного інтелекту
+      en: Philosophical and Legal Foundations of Artificial Intelligence Regulation
+    pdf: theses/05.pdf
+- id: tech
+  title:
+    uk: Цифрові технології та штучний інтелект
+    en: Digital Technologies and Artificial Intelligence
+  theses:
+  - id: '06'
+    lang: uk
+    udc: 640.43:004.8
+    authors:
+    - uk: Кошовий Б.-П. О.
+      en: Koshovyi B.-P. O.
+    affiliation:
+      uk: ЗВО «Львівський університет бізнесу та права», Львів, Україна
+      en: Lviv University of Business and Law, Lviv, Ukraine
+    title:
+      uk: Межі доцільності застосування штучного інтелекту в управлінні ресторанним підприємством
+      en: The Limits of Expediency in Applying Artificial Intelligence to Restaurant Management
+    pdf: theses/06.pdf
+- id: edu
+  title:
+    uk: Освіта і суспільство
+    en: Education and Society
+  theses:
+  - id: '07'
+    lang: uk
+    udc: 316.422:616.379-008.64:004.8
+    authors:
+    - uk: Дем’ян М. О.
+      en: Demian M. O.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: 'Стеля ефективного захисту: довіра та цифрова нерівність користувачів систем безперервного моніторингу глюкози зі штучним інтелектом'
+      en: 'The Ceiling of Effective Protection: Trust and Digital Inequality among Users of AI-Enabled Continuous Glucose Monitoring Systems'
+    pdf: theses/07.pdf
+  - id: 08
+    lang: uk
+    udc: 37.035:349.2:366.5
+    authors:
+    - uk: Павлишин-Кошова Г. Б.
+      en: Pavlyshyn-Koshova H. B.
+    affiliation:
+      uk: Львівський професійний коледж готельно-туристичного та ресторанного сервісу, Львів, Україна
+      en: Lviv Professional College of Hotel, Tourism and Restaurant Service, Lviv, Ukraine
+    title:
+      uk: Трудові та споживчі права як предмет правового просвітництва майбутніх фахівців сфери гостинності
+      en: Labour and Consumer Rights as a Subject of Legal Education for Future Hospitality Professionals
+    pdf: theses/08.pdf
 materials: []

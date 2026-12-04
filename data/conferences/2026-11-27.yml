@@ -1,30 +1,145 @@
-id: "2026-11-27"
+id: '2026-11-27'
 status: archive
 title:
-  uk: "Наука, освіта і суспільство: міждисциплінарні виміри розвитку"
-  en: "Science, Education and Society: Interdisciplinary Dimensions of Development"
+  uk: 'Наука, освіта і суспільство: міждисциплінарні виміри розвитку'
+  en: 'Science, Education and Society: Interdisciplinary Dimensions of Development'
 type:
-  uk: "Міжнародна науково-практична конференція"
-  en: "International Scientific and Practical Conference"
+  uk: Міжнародна науково-практична конференція
+  en: International Scientific and Practical Conference
 proceedings:
-  uk: "матеріали Міжнар. наук.-практ. конф."
-  en: "Proceedings of the International Scientific and Practical Conference"
-date_start: "2026-11-27"
-date_end: "2026-11-27"
+  uk: матеріали Міжнар. наук.-практ. конф.
+  en: Proceedings of the International Scientific and Practical Conference
+date_start: '2026-11-27'
+date_end: '2026-11-27'
 sections:
-  - id: econ
-    title: { uk: "Економіка та управління", en: "Economics and Management" }
-    theses: []
-  - id: law
-    title: { uk: "Право та державне управління", en: "Law and Public Administration" }
-    theses: []
-  - id: tech
-    title: { uk: "Інформаційні технології та штучний інтелект", en: "Information Technology and Artificial Intelligence" }
-    theses: []
-  - id: edu
-    title: { uk: "Педагогіка та освіта", en: "Pedagogy and Education" }
-    theses: []
-  - id: psy
-    title: { uk: "Психологія", en: "Psychology" }
-    theses: []
+- id: econ
+  title:
+    uk: Економіка та менеджмент
+    en: Economics and Management
+  theses:
+  - id: '01'
+    lang: uk
+    udc: 338.48:352.07:332.146(477)
+    authors:
+    - uk: Графська О. І.
+      en: Hrafska O. I.
+    - uk: Гуль І. Г.
+      en: Hul I. H.
+    - uk: Радзімовська О. В.
+      en: Radzimovska O. V.
+    - uk: Запісоцький А. І.
+      en: Zapisotskyi A. I.
+    affiliation:
+      uk: Львівський державний університет фізичної культури імені Івана Боберського, Львів, Україна
+      en: Ivan Boberskyi Lviv State University of Physical Culture, Lviv, Ukraine
+    title:
+      uk: 'Промисловий туризм як інструмент диверсифікації локальної економіки: управлінські умови результативності на рівні громади'
+      en: 'Industrial Tourism as a Tool for Diversifying the Local Economy: Managerial Conditions for Effectiveness at the Community Level'
+    pdf: theses/01.pdf
+  - id: '02'
+    lang: uk
+    udc: 640.4:004.9
+    authors:
+    - uk: Кошовий Б.-П. О.
+      en: Koshovyi B.-P. O.
+    affiliation:
+      uk: ЗВО «Львівський університет бізнесу та права», Львів, Україна
+      en: Lviv University of Business and Law, Lviv, Ukraine
+    title:
+      uk: Цифровізація готельно-ресторанного бізнесу як чинник операційної стійкості в умовах війни
+      en: Digitalization of the Hotel and Restaurant Business as a Factor of Operational Resilience in Wartime
+    pdf: theses/02.pdf
+  - id: '03'
+    lang: uk
+    udc: 339.138:658.8
+    authors:
+    - uk: Старецький А. О.
+      en: Staretskyi A. O.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: 'Компресія горизонту і тріада воєнних інструментів: трансформація стратегічного маркетингу вітчизняних бізнес-структур'
+      en: 'Horizon Compression and the Triad of Wartime Instruments: Transformation of Strategic Marketing in Ukrainian Business Structures'
+    pdf: theses/03.pdf
+  - id: '04'
+    lang: uk
+    udc: 005.95:640.4
+    authors:
+    - uk: Стецьків А. Р.
+      en: Stetskiv A. R.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: 'Від культурних моделей до режимів зайнятості: переносність зарубіжних практик управління персоналом у сферу гостинності України'
+      en: 'From Cultural Models to Employment Regimes: Transferability of Foreign Personnel Management Practices to the Hospitality Sector of Ukraine'
+    pdf: theses/04.pdf
+  - id: '05'
+    lang: uk
+    udc: 005.95:338.46
+    authors:
+    - uk: Ярмус Т. Б.
+      en: Yarmus T. B.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: Системоутворюючі чинники та стратегічні орієнтири розвитку системи управління персоналом в умовах воєнного стану
+      en: System-Forming Factors and Strategic Guidelines for the Development of the Personnel Management System under Martial Law
+    pdf: theses/05.pdf
+- id: law
+  title:
+    uk: Право
+    en: Law
+  theses:
+  - id: '06'
+    lang: uk
+    udc: 340.12:342.7
+    authors:
+    - uk: Мельничук Н. Ю.
+      en: Melnychuk N. Yu.
+    affiliation:
+      uk: ЗВО «Львівський університет бізнесу та права», Львів, Україна
+      en: Lviv University of Business and Law, Lviv, Ukraine
+    title:
+      uk: Людська гідність як онтологічна основа права в умовах війни
+      en: Human Dignity as the Ontological Foundation of Law in Wartime
+    pdf: theses/06.pdf
+- id: tech
+  title:
+    uk: Цифрові технології та штучний інтелект
+    en: Digital Technologies and Artificial Intelligence
+  theses:
+  - id: '07'
+    lang: uk
+    udc: 005.591.6:614.2:004.8
+    authors:
+    - uk: Дем’ян М. О.
+      en: Demian M. O.
+    affiliation:
+      uk: Національний університет «Львівська політехніка», Львів, Україна
+      en: Lviv Polytechnic National University, Lviv, Ukraine
+    title:
+      uk: Точність обробки сигналу як критерій зрілості впровадження систем безперервного моніторингу глюкози зі штучним інтелектом
+      en: Signal Processing Accuracy as a Criterion of Implementation Maturity for AI-Enabled Continuous Glucose Monitoring Systems
+    pdf: theses/07.pdf
+- id: edu
+  title:
+    uk: Освіта і суспільство
+    en: Education and Society
+  theses:
+  - id: 08
+    lang: uk
+    udc: 37.035:34
+    authors:
+    - uk: Павлишин-Кошова Г. Б.
+      en: Pavlyshyn-Koshova H. B.
+    affiliation:
+      uk: Львівський професійний коледж готельно-туристичного та ресторанного сервісу, Львів, Україна
+      en: Lviv Professional College of Hotel, Tourism and Restaurant Service, Lviv, Ukraine
+    title:
+      uk: Правове просвітництво студентської молоді закладів фахової передвищої освіти в умовах воєнного стану
+      en: Legal Education of Students of Professional Pre-Higher Education Institutions under Martial Law
+    pdf: theses/08.pdf
 materials: []

@@ -1,0 +1,284 @@
+{#
+  Сертифікат про підвищення кваліфікації (п. 13 Порядку, ПКМУ від 21.08.2019 № 800)
+  Шаблон Nunjucks. Вхід: об'єкт `cert` (див. sample.json).
+  Сторінка 1 – сертифікат; сторінка 2 – додаток зі змістом програми (лише якщо є program.modules).
+  Друк: A4, без полів, printBackground: true.
+#}
+{%- import "cert-assets.njk" as A -%}
+{%- set SIG = cert.signatory.signature | default(A.DEFAULT_SIGNATURE) -%}
+{%- set STAMP = cert.signatory.stamp | default(A.DEFAULT_STAMP) -%}
+{%- macro hoursWord(n) -%}
+  {%- set m10 = n % 10 -%}{%- set m100 = n % 100 -%}
+  {%- if m10 == 1 and m100 != 11 -%}година
+  {%- elif m10 >= 2 and m10 <= 4 and (m100 < 12 or m100 > 14) -%}години
+  {%- else -%}годин{%- endif -%}
+{%- endmacro -%}
+{%- macro credits(h) -%}
+  {%- set c = (h / 30) | round(2) -%}
+  {%- if c == (c | int) -%}
+    {%- set ci = c | int -%}{{ ci }} {% if ci % 10 == 1 and ci % 100 != 11 %}кредит{% elif ci % 10 >= 2 and ci % 10 <= 4 and (ci % 100 < 12 or ci % 100 > 14) %}кредити{% else %}кредитів{% endif %}
+  {%- else -%}{{ c | string | replace(".", ",") }} кредиту{%- endif -%}
+{%- endmacro -%}
+{%- macro frame() -%}
+<svg class="frame" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <pattern id="orn" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="var(--ink)"/>
+      <path d="M3 0.8 Q4.4 3 3 5.2 Q1.6 3 3 0.8Z M0.8 3 Q3 4.4 5.2 3 Q3 1.6 0.8 3Z" fill="none" stroke="var(--paper)" stroke-width=".28" opacity=".85"/>
+      <circle cx="3" cy="3" r=".45" fill="var(--gold)"/>
+      <circle cx="0" cy="0" r=".35" fill="var(--paper)" opacity=".7"/><circle cx="6" cy="0" r=".35" fill="var(--paper)" opacity=".7"/>
+      <circle cx="0" cy="6" r=".35" fill="var(--paper)" opacity=".7"/><circle cx="6" cy="6" r=".35" fill="var(--paper)" opacity=".7"/>
+    </pattern>
+  </defs>
+  <path fill-rule="evenodd" fill="url(#orn)" d="M6 6H204V291H6Z M14 14V283H196V14Z"/>
+  <rect x="6" y="6" width="198" height="285" fill="none" stroke="var(--gold)" stroke-width=".5"/>
+  <rect x="14" y="14" width="182" height="269" fill="none" stroke="var(--gold)" stroke-width=".6"/>
+  <rect x="16" y="16" width="178" height="265" fill="none" stroke="var(--gold)" stroke-width=".25"/>
+  {%- for c in [[16,16,1,1],[194,16,-1,1],[16,281,1,-1],[194,281,-1,-1]] %}
+  <g transform="translate({{ c[0] }} {{ c[1] }}) scale({{ c[2] }} {{ c[3] }})" fill="none" stroke="var(--gold)" stroke-width=".3">
+    <path d="M0 9 Q0 0 9 0"/><path d="M2 12 Q2 2 12 2"/><circle cx="4.2" cy="4.2" r="1.3" fill="var(--gold)" stroke="none"/>
+  </g>
+  {%- endfor %}
+</svg>
+{%- endmacro -%}
+{%- macro guilloche() -%}
+<svg class="guilloche" viewBox="-100 -100 200 200" aria-hidden="true">
+  {%- for i in range(0, 36) %}
+  <ellipse rx="92" ry="34" transform="rotate({{ i * 5 }})" fill="none" stroke="var(--ink)" stroke-width=".25"/>
+  {%- endfor %}
+  {%- for i in range(0, 24) %}
+  <ellipse rx="46" ry="16" transform="rotate({{ i * 7.5 }})" fill="none" stroke="var(--gold)" stroke-width=".25"/>
+  {%- endfor %}
+</svg>
+{%- endmacro -%}
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Сертифікат № {{ cert.number }} – {{ cert.participant.full_name }}</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --ink: {{ cert.style.ink | default("#1f3a5f") }};
+    --gold: {{ cert.style.gold | default("#b08d57") }};
+    --paper: #fdfbf6;
+    --text: #1d232b;
+    --muted: #5b6573;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e6df; }
+  body { font-family: "PT Serif", "Times New Roman", "Liberation Serif", serif; color: var(--text);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto; background: var(--paper);
+          overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 2px 14px rgba(0,0,0,.18); } }
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .guilloche { position: absolute; left: 50%; top: 47%; width: 150mm; height: 150mm;
+               transform: translate(-50%, -50%); opacity: .07; }
+  .content { position: absolute; inset: 22mm 24mm 21mm; display: flex; flex-direction: column; }
+
+  /* шапка */
+  .issuer { text-align: center; font-size: 8.6pt; line-height: 1.35; color: var(--muted); }
+  .issuer .status { text-transform: uppercase; letter-spacing: .14em; font-size: 7.6pt; color: var(--ink); }
+  .issuer .name { color: var(--text); font-size: 9.4pt; }
+  .logo { display: block; height: 15mm; margin: 3.5mm auto 0; }
+  .rule { display: flex; align-items: center; gap: 3mm; margin: 3.5mm auto 0; width: 70mm; }
+  .rule::before, .rule::after { content: ""; flex: 1; height: .3mm; background: var(--gold); }
+  .rule i { width: 2.2mm; height: 2.2mm; transform: rotate(45deg); border: .3mm solid var(--gold); }
+
+  h1 { font-family: "PT Serif Caption", "PT Serif", serif; font-weight: 400; text-align: center;
+       font-size: 38pt; letter-spacing: .16em; color: var(--ink); margin-top: 4mm; line-height: 1; }
+  .subtitle { text-align: center; font-size: 10.5pt; letter-spacing: .08em; color: var(--gold); margin-top: 2mm; text-transform: uppercase; }
+  .number { text-align: center; font-size: 10pt; margin-top: 2.5mm; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .body { text-align: center; margin-top: 7mm; }
+  .lead { font-size: 11pt; color: var(--muted); }
+  .participant { font-size: 21pt; font-weight: 700; color: var(--text); margin: 2.5mm 0 1mm; line-height: 1.15; }
+  .participant-line { width: 120mm; height: .3mm; background: var(--gold); margin: 0 auto 4mm; opacity: .7; }
+  .p { font-size: 11pt; line-height: 1.45; }
+  .event-title { font-size: 13.5pt; font-weight: 700; color: var(--ink); line-height: 1.3; margin: 1.5mm 6mm; }
+  .meta { font-size: 10pt; color: var(--muted); }
+  .volume { display: inline-block; margin-top: 5mm; padding: 2mm 7mm; border: .3mm solid var(--gold);
+            font-size: 12pt; font-weight: 700; color: var(--ink); }
+
+  .outcomes { margin-top: 6mm; padding: 3.5mm 5mm 3.5mm; border-top: .3mm solid var(--gold); border-bottom: .3mm solid var(--gold);
+              font-size: 9.6pt; line-height: 1.38; }
+  .outcomes h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .12em; color: var(--ink); text-align: center; margin-bottom: 2mm; font-weight: 700; }
+  .outcomes ul { list-style: none; }
+  .outcomes li { position: relative; padding-left: 5mm; margin-bottom: 1mm; text-align: justify; }
+  .outcomes li::before { content: ""; position: absolute; left: 1mm; top: 1.6mm; width: 1.5mm; height: 1.5mm;
+                         transform: rotate(45deg); background: var(--gold); }
+  .quals { margin-top: 2mm; font-size: 9.6pt; }
+
+  /* низ */
+  .bottom { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; }
+  .sign { flex: 1; font-size: 9.6pt; line-height: 1.4; }
+  .sign .date { font-size: 10.5pt; margin-bottom: 3mm; }
+  .sign .date b { color: var(--ink); }
+  .sign-row { position: relative; display: flex; align-items: flex-end; gap: 4mm; min-height: 24mm; }
+  .sign-who { max-width: 62mm; }
+  .sign-who .pos { color: var(--muted); }
+  .sign-who .who { font-weight: 700; }
+  .sign-mark { position: relative; width: 44mm; height: 24mm; flex: none; }
+  .sign-mark .line { position: absolute; left: 0; right: 0; bottom: 4mm; height: .25mm; background: var(--text); opacity: .6; }
+  .sign-mark .sig { position: absolute; left: 0; bottom: 3mm; width: 44mm; z-index: 2; mix-blend-mode: multiply; }
+  .sign-mark .stamp { position: absolute; left: 20mm; bottom: -4mm; width: 33mm; height: 33mm; opacity: .85; z-index: 1;
+                       transform: rotate(-9deg); mix-blend-mode: multiply; }
+  .kep { font-size: 8.4pt; color: var(--muted); margin-top: 1mm; }
+  .qrs { display: flex; gap: 4mm; }
+  .qr { width: 23mm; text-align: center; font-size: 7.2pt; line-height: 1.25; color: var(--muted); }
+  .qr .img { width: 23mm; height: 23mm; background: #fff; padding: 1mm; border: .25mm solid var(--gold); }
+  .qr .img img, .qr .img svg { width: 100%; height: 100%; display: block; }
+  .qr .id { color: var(--text); word-break: break-all; }
+
+  .legal { margin-top: 8mm; text-align: center; font-size: 7.3pt; line-height: 1.35; color: var(--muted); }
+
+  /* додаток */
+  .annex h1 { font-size: 20pt; letter-spacing: .1em; margin-top: 5mm; }
+  .annex .subtitle { margin-bottom: 6mm; }
+  .annex .p { text-align: left; }
+  table.modules { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 9.8pt; }
+  table.modules th { background: var(--ink); color: #fff; font-weight: 700; padding: 1.8mm 2.5mm; text-align: left; font-size: 9pt; }
+  table.modules td { padding: 1.6mm 2.5mm; border-bottom: .25mm solid #d8d2c4; vertical-align: top; }
+  table.modules td.n, table.modules th.n { width: 9mm; text-align: center; }
+  table.modules td.h, table.modules th.h { width: 20mm; text-align: center; font-variant-numeric: tabular-nums; }
+  table.modules tr.total td { font-weight: 700; border-top: .4mm solid var(--ink); border-bottom: none; }
+  .annex .outcomes { margin-top: 6mm; }
+</style>
+</head>
+<body>
+
+{# ======================= СТОРІНКА 1 ======================= #}
+<section class="page">
+  {{ guilloche() }}
+  {{ frame() }}
+  <div class="content">
+
+    <div class="issuer">
+      <div class="status">Суб’єкт підвищення кваліфікації</div>
+      <div class="name">{{ cert.issuer.name }}</div>
+      <div>{{ cert.issuer.code_label | default("код ЄДРПОУ") }} {{ cert.issuer.code }}{% if cert.issuer.kved %} · КВЕД {{ cert.issuer.kved }}{% endif %}{% if cert.issuer.city %} · {{ cert.issuer.city }}{% endif %}</div>
+    </div>
+    {% if cert.issuer.logo %}<img class="logo" src="{{ cert.issuer.logo }}" alt="">{% else %}<div class="rule"><i></i></div>{% endif %}
+
+    <h1>Сертифікат</h1>
+    <div class="subtitle">про підвищення кваліфікації</div>
+    <div class="number">№ {{ cert.number }}</div>
+
+    <div class="body">
+      <div class="lead">засвідчує, що</div>
+      <div class="participant">{{ cert.participant.full_name }}</div>
+      <div class="participant-line"></div>
+
+      <div class="p">{{ cert.participant.verb | default("взяв(ла)") }} участь у {{ cert.event.type_loc }}</div>
+      <div class="event-title">«{{ cert.event.title }}»</div>
+      <div class="meta">{{ cert.event.dates }}{% if cert.event.city %}, {{ cert.event.city }}{% endif %}{% if cert.event.format %}, {{ cert.event.format }}{% endif %}</div>
+      {% if cert.participant.report %}
+      <div class="p" style="margin-top:2mm">з доповіддю «{{ cert.participant.report }}»</div>
+      {% endif %}
+      <div class="p" style="margin-top:2.5mm">за програмою підвищення кваліфікації{% if cert.program.title and cert.program.title != cert.event.title %} «{{ cert.program.title }}»{% endif %}</div>
+
+      <div class="volume">
+        Обсяг: {{ cert.hours }}{% if cert.hours_words %} ({{ cert.hours_words }}){% endif %} {{ hoursWord(cert.hours) }} / {{ credits(cert.hours) }} ЄКТС
+      </div>
+    </div>
+
+    {% if cert.outcomes and cert.outcomes.length %}
+    <div class="outcomes">
+      <h2>Досягнуті результати навчання</h2>
+      <ul>
+        {%- for o in cert.outcomes %}<li>{{ o }}</li>{% endfor %}
+      </ul>
+      {% if cert.qualifications %}<div class="quals"><b>Присвоєні часткові кваліфікації:</b> {{ cert.qualifications }}</div>{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="bottom">
+      <div class="sign">
+        <div class="date">Дата видачі: <b>{{ cert.issued }}</b></div>
+        <div class="sign-row">
+          <div class="sign-who">
+            <div class="pos">{{ cert.signatory.position }}</div>
+            <div class="who">{{ cert.signatory.full_name }}</div>
+          </div>
+          <div class="sign-mark">
+            {% if STAMP and not cert.signatory.kep %}<img class="stamp" src="{{ STAMP }}" alt="">{% endif %}
+            {% if SIG and not cert.signatory.kep %}<img class="sig" src="{{ SIG }}" alt="">{% endif %}
+            <div class="line"></div>
+          </div>
+        </div>
+        {% if cert.signatory.kep %}<div class="kep">Документ підписано кваліфікованим електронним підписом</div>{% endif %}
+      </div>
+
+      <div class="qrs">
+        {% if cert.qr.vector %}
+        <div class="qr">
+          <div class="img">{{ cert.qr.vector | safe }}</div>
+          Платформа «Вектор»{% if cert.vector_id %}<br><span class="id">{{ cert.vector_id }}</span>{% endif %}
+        </div>
+        {% endif %}
+        {% if cert.qr.verify %}
+        <div class="qr">
+          <div class="img">{{ cert.qr.verify | safe }}</div>
+          Перевірка сертифіката
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="legal">
+      Сертифікат видано відповідно до п. 13 Порядку підвищення кваліфікації педагогічних і науково-педагогічних працівників,
+      затвердженого постановою Кабінету Міністрів України від 21 серпня 2019 р. № 800 (зі змінами).
+      {% if cert.program.url %}Програму оприлюднено: {{ cert.program.url }}{% endif %}
+    </div>
+  </div>
+</section>
+
+{# ======================= СТОРІНКА 2 (додаток) ======================= #}
+{% if cert.program.modules and cert.program.modules.length %}
+<section class="page annex">
+  {{ frame() }}
+  <div class="content">
+    <div class="issuer">
+      <div class="status">Суб’єкт підвищення кваліфікації</div>
+      <div class="name">{{ cert.issuer.name }}</div>
+    </div>
+    <h1>Додаток</h1>
+    <div class="subtitle">до сертифіката № {{ cert.number }}</div>
+
+    <div class="p"><b>Учасник:</b> {{ cert.participant.full_name }}</div>
+    <div class="p"><b>Програма:</b> {{ cert.program.title | default(cert.event.title) }}{% if cert.program.approved %} (затверджено {{ cert.program.approved }}){% endif %}</div>
+    {% if cert.program.form %}<div class="p"><b>Форма:</b> {{ cert.program.form }}</div>{% endif %}
+
+    <table class="modules">
+      <thead><tr><th class="n">№</th><th>Зміст (тема, вид діяльності)</th><th class="h">Години</th></tr></thead>
+      <tbody>
+        {%- for m in cert.program.modules %}
+        <tr><td class="n">{{ loop.index }}</td><td>{{ m.title }}</td><td class="h">{{ m.hours }}</td></tr>
+        {%- endfor %}
+        <tr class="total"><td></td><td>Разом</td><td class="h">{{ cert.hours }}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bottom">
+      <div class="sign">
+        <div class="sign-row">
+          <div class="sign-who">
+            <div class="pos">{{ cert.signatory.position }}</div>
+            <div class="who">{{ cert.signatory.full_name }}</div>
+          </div>
+          <div class="sign-mark">
+            {% if SIG and not cert.signatory.kep %}<img class="sig" src="{{ SIG }}" alt="">{% endif %}
+            <div class="line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+</body>
+</html>

@@ -17,6 +17,7 @@ eleventyComputed:
   <p class="conf-date">{{ c | dateRange(lang) }} · {{ site.city | pick(lang) }}</p>
   <h1 class="page-title">{{ c.title | pick(lang) }}</h1>
   <p class="conf-type">{{ c.type | pick(lang) }}</p>
+  {% if c.hasProgram %}<p class="conf-links"><a href="/{{ lang }}/pk/{{ c.id }}/">{{ "program_link" | t(lang, i18n) }}</a></p>{% endif %}
 </header>
 
 {% if c.materials.length %}
@@ -64,6 +65,10 @@ eleventyComputed:
   <div class="m-bib">
     <p class="m-label">{{ "bib" | t(lang, i18n) }} <span class="m-note">({{ "bib_note" | t(lang, i18n) }})</span></p>
     <p class="m-bib-text" id="m-bib"></p>
+  </div>
+  <div class="m-certs" id="m-certs" hidden>
+    <p class="m-label">{{ "certificates" | t(lang, i18n) }}</p>
+    <ul id="m-certs-list"></ul>
   </div>
   <div class="m-actions">
     <button type="button" class="btn" id="m-copy">{{ "copy" | t(lang, i18n) }}</button>

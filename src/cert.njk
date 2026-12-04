@@ -1,0 +1,31 @@
+---
+pagination:
+  data: certPages
+  size: 1
+  alias: p
+permalink: "/{{ p.lang }}/cert/{{ p.cert.slug }}/"
+layout: base.njk
+navKey: conferences
+eleventyComputed:
+  lang: "{{ p.lang }}"
+  pageTitle: "{{ 'cert_title' | t(p.lang, i18n) }} № {{ p.cert.number }}"
+---
+{% set c = p.conf %}{% set k = p.cert %}
+<h1 class="page-title">{{ "cert_title" | t(lang, i18n) }}</h1>
+<p class="cert-ok">✓ {{ "cert_valid" | t(lang, i18n) }}</p>
+
+<dl class="facts">
+  <dt>{{ "cert_number" | t(lang, i18n) }}</dt><dd>{{ k.number }}</dd>
+  <dt>{{ "cert_holder" | t(lang, i18n) }}</dt><dd><b>{{ k.full_name }}</b></dd>
+  <dt>{{ "cert_event" | t(lang, i18n) }}</dt>
+  <dd>{{ c.type | pick(lang) }} «<a href="/{{ lang }}/konf/{{ c.id }}/">{{ c.title | pick(lang) }}</a>», {{ c | dateRange(lang) }}</dd>
+  <dt>{{ "cert_report" | t(lang, i18n) }}</dt>
+  <dd><a href="/{{ lang }}/konf/{{ c.id }}/#t{{ p.thesis.id }}">{{ p.thesis.title | pick(lang) }}</a></dd>
+  <dt>{{ "cert_hours" | t(lang, i18n) }}</dt><dd>{{ k.hours }} {{ "hours_short" | t(lang, i18n) }}</dd>
+  <dt>{{ "cert_issued" | t(lang, i18n) }}</dt><dd>{{ k.issued }}</dd>
+</dl>
+
+<p class="m-actions">
+  <a class="btn btn-primary" href="{{ k.pdf }}" target="_blank" rel="noopener">{{ "cert_download" | t(lang, i18n) }}</a>
+  <a class="btn" href="/{{ lang }}/pk/{{ c.id }}/">{{ "program_link" | t(lang, i18n) }}</a>
+</p>

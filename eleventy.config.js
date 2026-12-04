@@ -57,6 +57,7 @@ export default function (eleventyConfig) {
           textLang: orig,
           bib: bibliography(t, conf, site),
           pdf: `/files/${conf.id}/${t.pdf}`,
+          certs: (t.authors || []).filter((a) => a.cert).map((a) => ({ name: a.cert.full_name, pdf: a.cert.pdf, page: `/${lang}/cert/${a.cert.slug}/` })),
         };
       }
     }

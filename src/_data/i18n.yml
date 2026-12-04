@@ -115,3 +115,66 @@ location:
 activity:
   uk: "Діяльність"
   en: "Activities"
+certificates:
+  uk: "Сертифікати"
+  en: "Certificates"
+cert_title:
+  uk: "Перевірка сертифіката"
+  en: "Certificate verification"
+cert_valid:
+  uk: "Сертифікат дійсний: його видала ГО «Міжнародна професійна асоціація освітнього і наукового консалтингу»."
+  en: "This certificate is valid: it was issued by the International Professional Association of Educational and Scientific Consulting."
+cert_number:
+  uk: "Номер"
+  en: "Number"
+cert_holder:
+  uk: "Учасник"
+  en: "Participant"
+cert_event:
+  uk: "Захід"
+  en: "Event"
+cert_report:
+  uk: "Доповідь"
+  en: "Report"
+cert_hours:
+  uk: "Обсяг"
+  en: "Volume"
+hours_short:
+  uk: "год"
+  en: "hours"
+cert_issued:
+  uk: "Дата видачі"
+  en: "Date of issue"
+cert_download:
+  uk: "Завантажити сертифікат (PDF)"
+  en: "Download certificate (PDF)"
+program_title:
+  uk: "Програма підвищення кваліфікації"
+  en: "Professional development programme"
+program_link:
+  uk: "Програма підвищення кваліфікації"
+  en: "Professional development programme"
+program_note:
+  uk: "Програму оприлюднено відповідно до Порядку підвищення кваліфікації педагогічних і науково-педагогічних працівників (постанова КМУ від 21.08.2019 № 800). Текст програми подано мовою оригіналу."
+  en: "The programme is published in accordance with the Procedure for Professional Development of Teaching and Academic Staff (Cabinet of Ministers of Ukraine Resolution No. 800 of 21.08.2019). The programme text is given in the original language (Ukrainian)."
+program_approved:
+  uk: "Затверджено"
+  en: "Approved"
+program_form:
+  uk: "Форма"
+  en: "Form"
+modules:
+  uk: "Зміст програми"
+  en: "Contents"
+module_col:
+  uk: "Зміст (тема, вид діяльності)"
+  en: "Contents (topic, activity)"
+hours_col:
+  uk: "Години"
+  en: "Hours"
+total:
+  uk: "Разом"
+  en: "Total"
+outcomes:
+  uk: "Результати навчання"
+  en: "Learning outcomes"

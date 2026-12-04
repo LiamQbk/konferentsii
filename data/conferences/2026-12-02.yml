@@ -123,7 +123,7 @@ sections:
       uk: 'Стеля ефективного захисту: довіра та цифрова нерівність користувачів систем безперервного моніторингу глюкози зі штучним інтелектом'
       en: 'The Ceiling of Effective Protection: Trust and Digital Inequality among Users of AI-Enabled Continuous Glucose Monitoring Systems'
     pdf: theses/07.pdf
-  - id: 08
+  - id: '08'
     lang: uk
     udc: 37.035:349.2:366.5
     authors:
@@ -137,3 +137,18 @@ sections:
       en: Labour and Consumer Rights as a Subject of Legal Education for Future Hospitality Professionals
     pdf: theses/08.pdf
 materials: []
+certificate:
+  enabled: false
+  issued: ""               # дата видачі, напр. 05.12.2026
+  hours: 0                 # обсяг у годинах
+  hours_words: ""          # обсяг словами, напр. "шість"
+  type_loc: "Міжнародній науково-практичній конференції"
+  format: ""               # напр. "дистанційний формат"
+  vector_id: ""
+  vector_url: ""
+  program:
+    title: ""              # якщо порожньо – назва конференції
+    approved: ""           # напр. "протокол правління № 3 від 20.11.2026"
+    form: ""
+    modules: []            # - { title: "...", hours: 2 }
+  outcomes: []             # результати навчання, кожен рядок окремо

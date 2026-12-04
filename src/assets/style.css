@@ -154,3 +154,19 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   .person { flex-direction: column; padding: 20px; }
   .modal { padding: 26px 20px; }
 }
+
+/* certificates */
+.conf-links { margin: 8px 0 0; }
+.m-certs { margin: 0 0 18px; }
+.m-certs .m-label { margin: 0 0 4px; font-size: 17px; }
+.m-certs ul { margin: 0; padding-left: 20px; }
+.m-cert-verify { text-decoration: none; color: var(--accent-2); font-size: 15px; }
+.cert-ok { display: inline-block; background: #e8f3ea; color: #1e5b2f; border: 1px solid #bcd9c3; border-radius: var(--radius); padding: 8px 14px; margin: 4px 0 0; }
+@media (prefers-color-scheme: dark) { .cert-ok { background: #19301f; color: #a9dbb5; border-color: #2c5236; } }
+table.modules { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+table.modules th { background: var(--accent); color: var(--paper); text-align: left; padding: 8px 12px; font-weight: 600; }
+table.modules td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+table.modules .n, table.modules .h { width: 70px; text-align: center; font-variant-numeric: lining-nums; }
+table.modules tr.total td { font-weight: 700; border-top: 2px solid var(--accent); }
+.outcomes-list li { margin: 4px 0; }
+.small { font-size: 16px; }

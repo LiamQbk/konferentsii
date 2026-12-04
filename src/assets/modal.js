@@ -16,6 +16,16 @@
     $("m-lang").textContent = window.I18N.langs[t.textLang] || t.textLang;
     $("m-bib").textContent = t.bib;
     $("m-pdf").href = t.pdf;
+    var certs = t.certs || [], ul = $("m-certs-list");
+    ul.textContent = "";
+    certs.forEach(function (c) {
+      var li = document.createElement("li"), a = document.createElement("a"), v = document.createElement("a");
+      a.href = c.pdf; a.target = "_blank"; a.rel = "noopener"; a.textContent = c.name;
+      v.href = c.page; v.className = "m-cert-verify"; v.textContent = "✓";
+      v.title = document.documentElement.lang === "en" ? "Verify" : "Перевірка";
+      li.appendChild(a); li.appendChild(document.createTextNode(" ")); li.appendChild(v); ul.appendChild(li);
+    });
+    $("m-certs").hidden = !certs.length;
     copyBtn.textContent = window.I18N.copy;
     if (push && location.hash !== "#t" + id) history.replaceState(null, "", "#t" + id);
     if (!dlg.open) dlg.showModal();

@@ -1,5 +1,6 @@
 import yaml from "js-yaml";
 import { bibliography, shortDateRange } from "./tools/bib.js";
+import { isUpcoming } from "./tools/dates.mjs";
 
 const UK_MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня",
   "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
@@ -39,10 +40,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("altLangUrl", (url, lang) =>
     url.replace(/^\/(uk|en)\//, `/${lang === "uk" ? "en" : "uk"}/`));
   // Today in Kyiv at build time: a conference is upcoming until its last day has passed.
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date());
-  const isUpcoming = (c) => (c.date_end || c.date_start) >= today;
-  eleventyConfig.addFilter("isUpcoming", isUpcoming);
-  eleventyConfig.addFilter("upcoming", (confs) => confs.filter(isUpcoming).reverse());
+  // A conference stays among the announcements until 2 days after it ends (tools/dates.mjs).
+  eleventyConfig.addFilter("isUpcoming", (c) => isUpcoming(c));
+  eleventyConfig.addFilter("upcoming", (confs) => confs.filter((c) => isUpcoming(c)).reverse());
   eleventyConfig.addFilter("archived", (confs) => confs.filter((c) => !isUpcoming(c)));
   eleventyConfig.addFilter("dmy", (iso) => String(iso).split("-").reverse().join("."));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));

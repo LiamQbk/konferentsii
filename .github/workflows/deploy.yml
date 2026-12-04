@@ -3,11 +3,37 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Every night at ~00:07 Kyiv. The plan job lets the deploy run only on days when a
+    # conference moves from the announcements to the archive (2 days after it ends,
+    # see tools/dates.mjs); on every other night nothing is built or uploaded.
+    - cron: "7 22 * * *"
 concurrency:
   group: deploy
   cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Decide whether to deploy
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          npm ci --no-audit --no-fund >/dev/null
+          echo "run=$(node tools/dates.mjs due)" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: plan
+    if: needs.plan.outputs.run == 'yes'
     runs-on: ubuntu-latest
     steps:
       - name: Guard – deploy only into the conference site folder

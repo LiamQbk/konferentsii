@@ -1,0 +1,74 @@
+name: Fetch theses from mail
+# Reads unread letters from conf@ipaesc.org and stores them, with their thesis files,
+# on the separate branch `inbox` (folder mail/). Never touches main or the hosting.
+on:
+  workflow_dispatch:
+  schedule:
+    # Hourly from 07:00 to 23:00 Kyiv (05–21 UTC) – keeps Actions minutes low.
+    - cron: "17 5-21 * * *"
+concurrency:
+  group: mail-fetch
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check mailbox settings
+        id: cfg
+        env:
+          H: ${{ secrets.MAIL_HOST }}
+          U: ${{ secrets.MAIL_USER }}
+          P: ${{ secrets.MAIL_PASS }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -n "$H" ] && [ -n "$U" ] && [ -n "$P" ]; then echo "ok=yes" >> "$GITHUB_OUTPUT"; echo "OK: mailbox $U on $H"; exit 0; fi
+          echo "ok=no" >> "$GITHUB_OUTPUT"
+          echo "Mailbox secrets MAIL_HOST, MAIL_USER, MAIL_PASS are not set yet."
+          [ "$EVENT" = "schedule" ] || exit 1
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'yes'
+        with:
+          fetch-depth: 1
+
+      - name: Switch to the inbox branch
+        if: steps.cfg.outputs.ok == 'yes'
+        run: |
+          cp tools/mail_fetch.py /tmp/mail_fetch.py
+          git config user.name "ipaesc-mail-bot"
+          git config user.email "conf@ipaesc.org"
+          if git ls-remote --exit-code --heads origin inbox >/dev/null; then
+            git fetch --depth 1 origin inbox && git checkout -B inbox FETCH_HEAD
+          else
+            git checkout --orphan inbox && git rm -rq --cached . && git clean -fdq
+            printf '# Вхідні тези з conf@ipaesc.org\n\nКожен лист – окрема тека mail/<дата>/<id>/ з meta.json і файлами.\n' > README.md
+            git add README.md && git commit -qm "Start inbox branch"
+          fi
+
+      - name: Fetch new letters
+        if: steps.cfg.outputs.ok == 'yes'
+        env:
+          MAIL_HOST: ${{ secrets.MAIL_HOST }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+        run: python3 /tmp/mail_fetch.py fetch mail
+
+      - name: Save to the inbox branch
+        if: steps.cfg.outputs.ok == 'yes'
+        run: |
+          mkdir -p mail && git add mail
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "Mail $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin inbox
+
+      - name: Mark saved letters as read
+        if: steps.cfg.outputs.ok == 'yes'
+        env:
+          MAIL_HOST: ${{ secrets.MAIL_HOST }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+        run: python3 /tmp/mail_fetch.py seen mail

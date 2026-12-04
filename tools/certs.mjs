@@ -33,7 +33,6 @@ const qrOpt = { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark
 function confMissing(c) {
   const k = c.certificate || {}, p = k.program || {}, m = [];
   if (!k.enabled) m.push("certificate.enabled");
-  if (!k.issued) m.push("certificate.issued (дата видачі)");
   if (!k.hours) m.push("certificate.hours (обсяг, год)");
   if (!k.hours_words) m.push("certificate.hours_words (обсяг словами)");
   if (!k.type_loc) m.push("certificate.type_loc (тип конференції в місцевому відмінку)");
@@ -61,14 +60,14 @@ async function buildCert(c, t, a, i, preview) {
   const val = (v, name) => v || (preview ? PH(name) : v);
   const cert = {
     number: numberOf(c, t, i),
-    issued: val(k.issued, "дата видачі"),
+    issued: k.issued || String(c.date_start).split("-").reverse().join("."),
     hours: k.hours || (preview ? 0 : undefined),
     hours_words: val(k.hours_words, "словами"),
     vector_id: k.vector_id || "",
     vector_url: k.vector_url || "",
     issuer: { name: `Громадська організація «${site.org.uk.replace(/^ГО «|»$/g, "")}»`, code: site.org_code, kved: sc.kved || "", city: site.city.uk, logo: "" },
     participant: {
-      full_name: val(a.full_name, "Прізвище Ім’я По батькові"),
+      full_name: a.full_name || a.uk,
       verb: a.gender === "f" ? "взяла" : a.gender === "m" ? "взяв" : "взяв(ла)",
       report: t.title.uk,
     },
@@ -122,10 +121,10 @@ async function main() {
     if (miss.length) { report.push(`${c.id}: бракує – ${miss.join("; ")}`); continue; }
     for (const { t, a, i } of participants(c)) {
       const who = `${c.id} #${t.id} ${a.uk}`;
-      if (!a.full_name || !["m", "f"].includes(a.gender)) { report.push(`${who}: бракує full_name або gender (m/f)`); continue; }
+      if (!["m", "f"].includes(a.gender)) report.push(`${who}: не вказано gender (m/f) – буде «взяв(ла)»`);
       const { slug, cert, verify } = await buildCert(c, t, a, i, false);
       const rel = `certs/${slug}.pdf`;
-      manifest.push({ slug, number: cert.number, conf: c.id, thesis: t.id, author: i, full_name: a.full_name, issued: cert.issued, hours: cert.hours, pdf: `/files/${c.id}/${rel}`, verify });
+      manifest.push({ slug, number: cert.number, conf: c.id, thesis: t.id, author: i, full_name: a.full_name || a.uk, issued: cert.issued, hours: cert.hours, pdf: `/files/${c.id}/${rel}`, verify });
       if (args[0] === "--check") continue;
       browser = browser || await chromium.launch();
       await renderPdf(browser, cert, path.join(ROOT, "src/files", c.id, rel));

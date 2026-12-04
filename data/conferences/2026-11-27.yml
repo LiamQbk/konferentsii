@@ -23,12 +23,15 @@ sections:
     authors:
     - uk: Графська О. І.
       en: Hrafska O. I.
+      gender: f
     - uk: Гуль І. Г.
       en: Hul I. H.
     - uk: Радзімовська О. В.
       en: Radzimovska O. V.
+      gender: f
     - uk: Запісоцький А. І.
       en: Zapisotskyi A. I.
+      gender: m
     affiliation:
       uk: Львівський державний університет фізичної культури імені Івана Боберського, Львів, Україна
       en: Ivan Boberskyi Lviv State University of Physical Culture, Lviv, Ukraine
@@ -42,6 +45,7 @@ sections:
     authors:
     - uk: Кошовий Б.-П. О.
       en: Koshovyi B.-P. O.
+      gender: m
     affiliation:
       uk: ЗВО «Львівський університет бізнесу та права», Львів, Україна
       en: Lviv University of Business and Law, Lviv, Ukraine
@@ -55,6 +59,7 @@ sections:
     authors:
     - uk: Старецький А. О.
       en: Staretskyi A. O.
+      gender: m
     affiliation:
       uk: Національний університет «Львівська політехніка», Львів, Україна
       en: Lviv Polytechnic National University, Lviv, Ukraine
@@ -135,6 +140,7 @@ sections:
     authors:
     - uk: Павлишин-Кошова Г. Б.
       en: Pavlyshyn-Koshova H. B.
+      gender: f
     affiliation:
       uk: Львівський професійний коледж готельно-туристичного та ресторанного сервісу, Львів, Україна
       en: Lviv Professional College of Hotel, Tourism and Restaurant Service, Lviv, Ukraine
@@ -145,7 +151,7 @@ sections:
 materials: []
 certificate:
   enabled: true
-  issued: ""               # дата видачі, напр. 05.12.2026
+  issued: ""               # порожньо = дата конференції
   hours: 6
   hours_words: "шість"     # 6 год = 0,2 кредиту ЄКТС (рахується автоматично)
   type_loc: "Міжнародній науково-практичній конференції"

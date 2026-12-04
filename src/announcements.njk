@@ -18,7 +18,9 @@ eleventyComputed:
     <p class="conf-date">{{ c | dateRange(lang) }} · {{ site.city | pick(lang) }}</p>
     <h2 class="announce-title"><a href="/{{ lang }}/konf/{{ c.id }}/">{{ c.title | pick(lang) }}</a></h2>
     <p class="conf-type">{{ c.type | pick(lang) }}</p>
-    {% if c.announce and c.announce.deadline %}<p class="conf-deadline">{{ "deadline" | t(lang, i18n) }}: {{ c.announce.deadline }}</p>{% endif %}
+    {% if c.announce and c.announce.deadline %}<p class="conf-deadline"><span class="badge">{{ "upcoming_badge" | t(lang, i18n) }}</span> {{ "deadline" | t(lang, i18n) }}: <b>{{ c.announce.deadline | dmy }}</b></p>{% endif %}
+    {% if c.announce %}<p class="conf-type">{{ "format_label" | t(lang, i18n) }}: {{ c.announce.format | pick(lang) }} · {{ "fee_label" | t(lang, i18n) }}: {{ c.announce.fee | pick(lang) }}</p>{% endif %}
+    <p class="more"><a href="/{{ lang }}/konf/{{ c.id }}/">{{ "call_title" | t(lang, i18n) }} →</a> · <a href="/files/tezy-template.docx">{{ "template_link" | t(lang, i18n) }}</a></p>
     {% if c.announce and c.announce.text %}<p class="announce-text">{{ c.announce.text | pick(lang) }}</p>{% endif %}
   </article>
   {% endfor %}

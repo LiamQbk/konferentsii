@@ -19,6 +19,21 @@ eleventyComputed:
   <p class="conf-type">{{ c.type | pick(lang) }}</p>
 </header>
 
+{% if c | isUpcoming %}
+<section class="block call">
+  <h2 class="block-title">{{ "call_title" | t(lang, i18n) }}</h2>
+  <dl class="facts call-facts">
+    <dt>{{ "deadline_label" | t(lang, i18n) }}</dt><dd><b>{{ c.announce.deadline | dmy }}</b> ({{ "deadline_note" | t(lang, i18n) }})</dd>
+    <dt>{{ "format_label" | t(lang, i18n) }}</dt><dd>{{ c.announce.format | pick(lang) }}</dd>
+    <dt>{{ "fee_label" | t(lang, i18n) }}</dt><dd>{{ c.announce.fee | pick(lang) }}</dd>
+    <dt>{{ "submit_label" | t(lang, i18n) }}</dt><dd><a href="mailto:{{ site.submit_email }}">{{ site.submit_email }}</a><br><span class="muted">{{ "submit_how" | t(lang, i18n) }}</span></dd>
+    <dt>{{ "template_label" | t(lang, i18n) }}</dt><dd><a href="/files/tezy-template.docx">{{ "template_link" | t(lang, i18n) }}</a></dd>
+    <dt>{{ "requirements_label" | t(lang, i18n) }}</dt><dd>{{ "requirements_text" | t(lang, i18n) }}</dd>
+    <dt>{{ "outcome_label" | t(lang, i18n) }}</dt><dd>{{ "outcome_text" | t(lang, i18n) }}</dd>
+  </dl>
+</section>
+{% endif %}
+
 {% if c.materials.length %}
 <section class="block">
   <h2 class="block-title">{{ "materials" | t(lang, i18n) }}</h2>
@@ -47,7 +62,7 @@ eleventyComputed:
       {% endfor %}
     </ol>
     {% else %}
-    <p class="muted">{{ "section_pending" | t(lang, i18n) }}</p>
+    {% if not (c | isUpcoming) %}<p class="muted">{{ "section_pending" | t(lang, i18n) }}</p>{% endif %}
     {% endif %}
   </section>
   {% endfor %}

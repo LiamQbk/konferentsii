@@ -38,8 +38,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("bib", (thesis, conf, site) => bibliography(thesis, conf, site));
   eleventyConfig.addFilter("altLangUrl", (url, lang) =>
     url.replace(/^\/(uk|en)\//, `/${lang === "uk" ? "en" : "uk"}/`));
-  eleventyConfig.addFilter("upcoming", (confs) => confs.filter((c) => c.status === "announce").reverse());
-  eleventyConfig.addFilter("archived", (confs) => confs.filter((c) => c.status !== "announce"));
+  // Today in Kyiv at build time: a conference is upcoming until its last day has passed.
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date());
+  const isUpcoming = (c) => (c.date_end || c.date_start) >= today;
+  eleventyConfig.addFilter("isUpcoming", isUpcoming);
+  eleventyConfig.addFilter("upcoming", (confs) => confs.filter(isUpcoming).reverse());
+  eleventyConfig.addFilter("archived", (confs) => confs.filter((c) => !isUpcoming(c)));
+  eleventyConfig.addFilter("dmy", (iso) => String(iso).split("-").reverse().join("."));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
 
   // Data for the thesis modal, prepared per page language.

@@ -178,3 +178,45 @@ total:
 outcomes:
   uk: "Результати навчання"
   en: "Learning outcomes"
+call_title:
+  uk: "Умови участі"
+  en: "How to participate"
+format_label:
+  uk: "Формат"
+  en: "Format"
+fee_label:
+  uk: "Участь"
+  en: "Participation"
+deadline_label:
+  uk: "Прийом тез до"
+  en: "Abstracts accepted until"
+deadline_note:
+  uk: "включно"
+  en: "inclusive"
+submit_label:
+  uk: "Куди надсилати"
+  en: "Where to send"
+submit_how:
+  uk: "Файл тез у форматі .docx, оформлений за шаблоном. Тема листа: дата конференції та прізвище першого автора (напр. «10.12 Іваненко»)."
+  en: "The abstract as a .docx file formatted with the template. Subject line: conference date and first author's surname (e.g. “10.12 Ivanenko”)."
+template_label:
+  uk: "Шаблон тез"
+  en: "Abstract template"
+template_link:
+  uk: "Завантажити шаблон (.docx)"
+  en: "Download the template (.docx)"
+requirements_label:
+  uk: "Вимоги"
+  en: "Requirements"
+requirements_text:
+  uk: "Обсяг – 2–5 сторінок. Від одного автора – одна теза на конференцію. Мова – українська або англійська."
+  en: "2–5 pages. One abstract per author per conference. Language – Ukrainian or English."
+outcome_label:
+  uk: "Учасники отримують"
+  en: "Participants receive"
+outcome_text:
+  uk: "Публікацію тез на сайті з бібліографічним описом за ДСТУ 8302:2015 і сертифікат участі (6 год / 0,2 кредиту ЄКТС) з QR-перевіркою."
+  en: "Publication of the abstract on this website with a reference formatted per DSTU 8302:2015, and a certificate of participation (6 hours / 0.2 ECTS credits) with QR verification."
+upcoming_badge:
+  uk: "Приймаємо тези"
+  en: "Call for abstracts"

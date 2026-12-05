@@ -174,3 +174,4 @@ table.modules tr.total td { font-weight: 700; border-top: 2px solid var(--accent
 /* call for abstracts */
 .call-facts { grid-template-columns: 220px 1fr; border-left: 3px solid var(--accent-2); }
 .badge { display: inline-block; background: var(--accent-2); color: var(--paper); font-size: 14px; padding: 0 8px; border-radius: 3px; margin-right: 6px; font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.announce-lead { max-width: 760px; margin: 8px 0 0; }

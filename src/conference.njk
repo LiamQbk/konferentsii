@@ -20,6 +20,7 @@ eleventyComputed:
 </header>
 
 {% if c | isUpcoming %}
+{% if c.announce and c.announce.text %}<p class="lead announce-lead">{{ c.announce.text | pick(lang) }}</p>{% endif %}
 <section class="block call">
   <h2 class="block-title">{{ "call_title" | t(lang, i18n) }}</h2>
   <dl class="facts call-facts">

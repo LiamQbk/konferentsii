@@ -10,6 +10,14 @@
    Якщо порожньо – оновити `config/site` (крок 4) і завершити.
 
 ## 1. Для кожного завдання (по черзі, від найстаршого `created`)
+**Завдання з `type: "announce"`** (анонси) обробляй інакше: `processing` → запиши
+`{action, conference}` з документа у `work/<id>/announce.json` → `node tools/announce.mjs work/<id>/announce.json`
+→ `rm -rf _site && npx @11ty/eleventy` → коміт `Announce <action> <conference.id>` → push → дочекайся деплою
+→ `{status: "done", finished, result: {announce: <JSON зі скрипта>, commit}}`. Якщо скрипт відмовив
+(наприклад, у конференції вже є тези), нічого не коміть: `{status: "error", error: <причина українською>}`.
+Кроки 2–3 нижче для анонсів не потрібні, крок 4 (оновити `config/site`) – потрібен.
+
+**Решта завдань – тези:**
 1. `update` документа `jobs/<id>`: `{status: "processing", started: <ISO>}` з `if_version`.
 2. Тека `work/<id>/files`. Для кожної тези в `theses`:
    - `pdf_asset` не порожній → `Artifact` `read` з `url` сторінки і `path: <pdf_asset>`,

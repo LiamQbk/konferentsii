@@ -1,0 +1,65 @@
+id: "2026-12-14"
+status: "announce"
+title:
+  uk: "Наукові дослідження в умовах глобальних трансформацій: теорія і практика"
+  en: "Scientific Research amid Global Transformations: Theory and Practice"
+type:
+  uk: "Міжнародна науково-практична конференція"
+  en: "International Scientific and Practical Conference"
+proceedings:
+  uk: "матеріали Міжнар. наук.-практ. конф."
+  en: "Proceedings of the International Scientific and Practical Conference"
+date_start: "2026-12-14"
+date_end: "2026-12-14"
+announce:
+  deadline: "2026-12-11"
+  format:
+    uk: "заочний"
+    en: "in absentia (online publication)"
+  fee:
+    uk: "безкоштовна"
+    en: "free of charge"
+  text:
+    uk: "Запрошуємо науковців, викладачів, аспірантів і практиків поділитися результатами досліджень про те, як глобальні зміни впливають на економіку, право, освіту, технології та людину. Формат – заочний, участь безкоштовна; учасники отримують публікацію тез на сайті та сертифікат."
+    en: "We invite researchers, lecturers, postgraduate students and practitioners to share their findings on how global change is reshaping the economy, law, education, technology and the individual. The conference is held in absentia; participation is free, and participants receive online publication of their abstracts and a certificate."
+sections:
+  - id: "econ"
+    title:
+      uk: "Економіка та менеджмент"
+      en: "Economics and Management"
+    theses: []
+  - id: "law"
+    title:
+      uk: "Право"
+      en: "Law"
+    theses: []
+  - id: "tech"
+    title:
+      uk: "Цифрові технології та штучний інтелект"
+      en: "Digital Technologies and Artificial Intelligence"
+    theses: []
+  - id: "edu"
+    title:
+      uk: "Освіта і суспільство"
+      en: "Education and Society"
+    theses: []
+  - id: "psy"
+    title:
+      uk: "Психологія"
+      en: "Psychology"
+    theses: []
+materials:
+  - type: "invitation"
+    title:
+      uk: "Інформаційний лист (PDF)"
+      en: "Call for papers (PDF, Ukrainian)"
+    url: "/files/zaproshennia-2026-12.pdf"
+certificate:
+  enabled: true
+  issued: ""
+  hours: 6
+  hours_words: "шість"
+  type_loc: "Міжнародній науково-практичній конференції"
+  format: "заочний формат"
+  vector_id: ""
+  vector_url: ""

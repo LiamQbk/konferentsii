@@ -197,8 +197,8 @@ submit_label:
   uk: "Куди надсилати"
   en: "Where to send"
 submit_how:
-  uk: "Файл тез у форматі .docx, оформлений за шаблоном. Тема листа: дата конференції та прізвище першого автора (напр. «10.12 Іваненко»)."
-  en: "The abstract as a .docx file formatted with the template. Subject line: conference date and first author's surname (e.g. “10.12 Ivanenko”)."
+  uk: "Файл тез у форматі .docx, оформлений за шаблоном. Тема листа: дата конференції та прізвище першого автора (напр. «14.12 Іваненко»)."
+  en: "The abstract as a .docx file formatted with the template. Subject line: conference date and first author's surname (e.g. “14.12 Ivanenko”)."
 template_label:
   uk: "Шаблон тез"
   en: "Abstract template"

@@ -3,7 +3,7 @@
 // job.json: { action: "add" | "edit" | "remove", conference: {
 //   id: "YYYY-MM-DD", title:{uk,en}, kind: "intl" | "national",
 //   deadline: "YYYY-MM-DD", format:{uk,en}, fee:{uk,en}, text:{uk,en},
-//   sections: [{uk,en}] } }
+//   sections: [{uk,en}], new_id?: "YYYY-MM-DD" } }   – new_id on edit moves the conference to another date
 // Safety: never removes a conference that has theses or certificates; editing never
 // drops a section that already holds theses; the date (= id) of an existing conference is fixed.
 import fs from "node:fs";
@@ -59,7 +59,18 @@ if (job.action === "remove") {
   if (job.action === "add" && exists) throw new Error(`conference ${c.id} already exists`);
   if (job.action === "edit" && !exists) throw new Error(`conference ${c.id} not found`);
   req(c.title, "title"); req(c.text, "text");
-  if (!ISO.test(c.deadline || "") || c.deadline > c.id) throw new Error("deadline must be a date not later than the conference");
+  const move = job.action === "edit" && c.new_id && c.new_id !== c.id;
+  const target = move ? c.new_id : c.id;
+  if (move) {
+    if (!ISO.test(c.new_id)) throw new Error("new_id must be YYYY-MM-DD");
+    const cur0 = yaml.load(fs.readFileSync(file, "utf8"));
+    const n = (cur0.sections || []).reduce((k, s) => k + (s.theses || []).length, 0);
+    if (n) throw new Error(`conference ${c.id} has ${n} theses – its date cannot change`);
+    const certs = path.join(ROOT, "src/files", c.id, "certs");
+    if (fs.existsSync(certs) && fs.readdirSync(certs).length) throw new Error(`conference ${c.id} has certificates – its date cannot change`);
+    if (fs.existsSync(path.join(ROOT, "data/conferences", `${c.new_id}.yml`))) throw new Error(`a conference on ${c.new_id} already exists`);
+  }
+  if (!ISO.test(c.deadline || "") || c.deadline > target) throw new Error("deadline must be a date not later than the conference");
   if (!Array.isArray(c.sections) || !c.sections.length) throw new Error("at least one section");
   const k = KINDS[c.kind] || KINDS.intl;
   const cur = exists ? yaml.load(fs.readFileSync(file, "utf8")) : {
@@ -74,7 +85,13 @@ if (job.action === "remove") {
     fee: c.fee && c.fee.uk ? c.fee : { uk: "безкоштовна", en: "free of charge" }, text: { uk: c.text.uk.trim(), en: c.text.en.trim() } };
   if (cur.certificate) cur.certificate.format = `${fmt.uk} формат`;
   cur.sections = mergeSections(cur.sections || [], c.sections);
-  fs.writeFileSync(file, dump(cur));
-  report = { action: job.action, id: c.id, url: `/uk/konf/${c.id}/` };
+  if (move) {
+    cur.id = target; cur.date_start = target; cur.date_end = target;
+    fs.writeFileSync(path.join(ROOT, "data/conferences", `${target}.yml`), dump(cur));
+    fs.rmSync(file);
+    const oldFiles = path.join(ROOT, "src/files", c.id);
+    if (fs.existsSync(oldFiles)) fs.renameSync(oldFiles, path.join(ROOT, "src/files", target));
+  } else fs.writeFileSync(file, dump(cur));
+  report = { action: move ? "move" : job.action, id: target, from: move ? c.id : undefined, url: `/uk/konf/${target}/` };
 } else throw new Error(`unknown action ${job.action}`);
 console.log(JSON.stringify(report));
